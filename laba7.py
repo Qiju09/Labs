@@ -61,7 +61,7 @@ def f2():
                     key=lambda x: 0<x<=m, errStr='Такой строки не существует.')
     del_n = f_input(type=int, string='Введите номер столбца (начиная с 1), который хотите удалить',\
                     key=lambda x: 0<x<=n,errStr='Такого столбца не существует')
-    newNum = []
+    newNum = []# [[(num[i][j] if i!=del_n-1) for i in range(n)] if j!=del_m-1 for j in range(m)]
     for i in range(m):
         if i!= del_m-1:
             d = []
@@ -165,7 +165,7 @@ def f6():
     freeSeat = 0
     occupiedSeat = 0
     for i in num[row-1]:
-        if i%2==0: freeSeat+=1
+        if i: freeSeat+=1
         else: occupiedSeat+=1
     print(f'Количество свободных мест: {freeSeat}\nКоличество занятых мест: {occupiedSeat}')
 function[6]=f6
@@ -211,7 +211,7 @@ def f8():
     rab = f_input(type=int,string = 'Введите сотрудника, зарплату которого нужно посчитать',\
                   key=lambda x: 0<x<=m, errStr='Такого сотрудника нет нет.')
     oneSum = sum(num[rab-1])
-    allSum = sum([sum(x) for x in num])
+    allSum = sum([(sum(x) if x!=rab-1 else oneSum) for x in num])
 
     print(f'Зарплата выбранного сотрудника: {oneSum}\nЗарплата всех сотрудников за год: {allSum}')
 function[8]=f8
@@ -235,8 +235,7 @@ def f9():
     mag = f_input(type=int,string = 'Введите магазин, средний ежемесячный доход которого нужно посчитать',\
                     key=lambda x: 0<x<=m, errStr='Такого маазина нет нет.')
 
-    sumMag = float(sum(num[mag-1]))
-    sumMag/=12
+    sumMag = float(sum(num[mag-1]))/12
     print(f'Средний ежемесячный доход выбранного магазина: {sumMag}')
 function[9]=f9
 
